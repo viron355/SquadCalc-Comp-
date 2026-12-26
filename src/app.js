@@ -19,6 +19,7 @@ import "./components/dialogs/dialogs.scss";
 import "./components/dialogs/factions.scss";
 import "./components/dialogs/settings.scss";
 import "./components/dialogs/servers.scss";
+import "./components/dialogs/compStrats.scss";
 
 import "./components/shared/_tooltips.scss";
 import "./components/shared/_responsive.scss";
@@ -30,6 +31,7 @@ import "./components/search/quickSearch.scss";
 
 // JS
 import SquadCalc from "./js/squadCalc.js";
+import { initCompStrats } from "./js/compStrats.js";
 
 
 /***************/
@@ -54,3 +56,4 @@ var options = {
 
 export var App = new SquadCalc(options);
 App.init();
+initCompStrats(() => App);
