@@ -1,0 +1,3 @@
+[build]
+  command = "cp .env.template .env && npm run build"
+  publish = "dist"
