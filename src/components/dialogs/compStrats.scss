@@ -1,0 +1,108 @@
+#compStratsOpen {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#compStratsDialog {
+    box-sizing: border-box;
+    max-width: 660px;
+    width: calc(100% - 2rem);
+    max-height: calc(100vh - 3rem);
+    overflow: auto;
+    padding: 1.25rem;
+    color: #e7edf2;
+    background: #151a20;
+    border: 1px solid #424c59;
+    font: 14px/1.45 system-ui, sans-serif;
+
+    h2, h3, p {
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 { font-size: 21px; }
+    h3 { font-size: 15px; }
+    button {
+        border: 1px solid #526071;
+        border-radius: 5px;
+        background: #273440;
+        color: inherit;
+        min-height: 34px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font: inherit;
+        &:hover:not(:disabled) { background: #344b5c; }
+        &:disabled { opacity: .45; cursor: not-allowed; }
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+        box-sizing: border-box;
+        width: 100%;
+        background: #0f151a;
+        border: 1px solid #526071;
+        color: #e7edf2;
+        padding: 8px;
+        border-radius: 5px;
+        font: inherit;
+    }
+
+    :focus-visible {
+        outline: 2px solid #80c9f7;
+        outline-offset: 2px;
+    }
+
+    .comp-strats-heading, .comp-strats-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .comp-strats-heading { justify-content: space-between; }
+
+    .comp-strats-current { color: #9ac7e5; margin: .75rem 0; }
+    .comp-strats-help { color: #b3bdc6; margin: 0 0 1rem; }
+    .comp-strats-form {
+        display: grid;
+        gap: .75rem;
+        grid-template-columns: 1fr 1fr;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #424c59;
+    }
+
+    [hidden] { display: none; }
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    label:has(textarea), .comp-strats-check, .comp-strats-form > .comp-strats-actions { grid-column: 1 / -1; }
+    .comp-strats-check { flex-direction: row; align-items: center; }
+    .comp-strats-library { margin: 1rem 0 .75rem; }
+    .comp-strats-library h3 { margin-right: auto; }
+    [data-field="status"] { min-height: 1.4em; color: #9ac7e5; margin: .5rem 0; }
+    .comp-strats-list {
+        padding: 0;
+        margin: .75rem 0 0;
+        list-style: none;
+        display: grid;
+        gap: .6rem;
+        li {
+            display: grid;
+            gap: .5rem;
+            padding: .75rem;
+            border: 1px solid #424c59;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+            background: #1c242d;
+        }
+        small { color: #b3bdc6; }
+        p { white-space: pre-wrap; }
+    }
+}
+
+@media (max-width: 480px) {
+    #compStratsDialog .comp-strats-form { grid-template-columns: 1fr; }
+}
